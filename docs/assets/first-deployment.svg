@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 354" role="img" aria-labelledby="title desc">
+  <title id="title">첫 배포와 활동 신청의 흐름</title>
+  <desc id="desc">개발 PC에서 GitHub를 거쳐 시드니 서버가 이미지를 빌드한다. 회원 요청은 Caddy, Flask, SQLite 볼륨 순서로 전달된다.</desc>
+  <rect width="640" height="354" rx="18" fill="#eff5f1"/>
+  <g font-family="system-ui, sans-serif" fill="#183f32">
+    <text x="24" y="45" font-size="24" font-weight="700">새 버전을 올릴 때</text>
+    <text x="24" y="86" font-size="22">개발 PC → GitHub → 시드니 Lightsail</text>
+    <text x="24" y="123" font-size="18">서버에서 이미지 빌드 → 웹 컨테이너 교체</text>
+    <path d="M24 156H616" stroke="#a3baab"/>
+    <text x="24" y="202" font-size="24" font-weight="700">회원이 신청할 때</text>
+    <text x="24" y="244" font-size="22">휴대폰 → Caddy → Flask → SQLite</text>
+    <rect x="24" y="270" width="592" height="58" rx="8" fill="#dce9df"/>
+    <text x="40" y="306" font-size="19">회원·신청·출석 기록은 서버의 볼륨에 보관</text>
+  </g>
+</svg>

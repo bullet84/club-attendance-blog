@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+  <title id="title">같은 모임인지 두 번 확인하기</title>
+  <desc id="desc">모임 1의 회원 11과 모임 1의 활동 21은 참여의 group_id가 1일 때 연결할 수 있다. 모임 2의 활동 22로 바꾸면 활동 쪽 복합 외래키 검사가 실패한다. 참여의 group_id를 2로 바꿔도 회원 쪽 검사가 실패한다. ID는 모두 설명용 가상 값이다.</desc>
+  <rect width="960" height="480" rx="22" fill="#f5f7ef"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#193f37">
+    <text x="36" y="48" font-size="25" font-weight="700">참여의 모임 ID는 양쪽과 모두 일치해야 한다</text>
+    <text x="36" y="78" font-size="16" fill="#607267">회원이 존재하는가 + 활동이 존재하는가 + 둘 다 같은 모임인가</text>
+    <rect x="28" y="103" width="904" height="150" rx="12" fill="#e7f0df"/>
+    <text x="48" y="132" font-size="18" font-weight="700">연결 가능 · 두 조건 모두 일치</text>
+    <g fill="white" stroke="#c8d7c2"><rect x="48" y="148" width="236" height="83" rx="9"/><rect x="362" y="148" width="236" height="83" rx="9"/><rect x="676" y="148" width="236" height="83" rx="9"/></g>
+    <g font-size="18" font-weight="700"><text x="66" y="179">회원 11</text><text x="380" y="179">참여 기록</text><text x="694" y="179">활동 21</text></g>
+    <g font-size="17"><text x="66" y="209">group_id = 1</text><text x="380" y="209">group_id = 1</text><text x="694" y="209">group_id = 1</text></g>
+    <g font-size="20" fill="#3b6337"><text x="307" y="196">＝</text><text x="621" y="196">＝</text></g>
+    <rect x="28" y="271" width="904" height="150" rx="12" fill="#fbede5"/>
+    <text x="48" y="300" font-size="18" font-weight="700" fill="#973f29">저장 거절 · 활동의 모임이 다름</text>
+    <g fill="white" stroke="#e1c7b9"><rect x="48" y="316" width="236" height="83" rx="9"/><rect x="362" y="316" width="236" height="83" rx="9"/><rect x="676" y="316" width="236" height="83" rx="9"/></g>
+    <g font-size="18" font-weight="700"><text x="66" y="347">회원 11</text><text x="380" y="347">참여 기록</text><text x="694" y="347">활동 22</text></g>
+    <g font-size="17"><text x="66" y="377">group_id = 1</text><text x="380" y="377">group_id = 1</text><text x="694" y="377" fill="#973f29">group_id = 2</text></g>
+    <text x="307" y="364" font-size="20" fill="#3b6337">＝</text><text x="621" y="364" font-size="23" fill="#973f29">≠</text>
+    <text x="36" y="454" font-size="16" fill="#607267">참여의 모임을 2로 바꾸면 이번에는 회원 쪽 검사 실패 · ID는 설명용 예시</text>
+  </g>
+</svg>

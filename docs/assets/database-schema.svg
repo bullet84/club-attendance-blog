@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1020" viewBox="0 0 960 1020" role="img" aria-labelledby="title desc">
+  <title id="title">모임 관리 서비스의 데이터 구조</title>
+  <desc id="desc">groups의 기본키는 group_id이다. members와 activities는 group_id로 모임을 참조한다. participations는 회원 ID와 모임 ID, 활동 ID와 모임 ID의 복합 외래키로 연결되며 회원 ID와 활동 ID 조합은 유일하다. 모든 관계는 부모 하나에 자식 0개 이상인 일대다 관계다. 생성 및 변경 시각 등의 전체 필드는 본문 표에 있다.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#537767"/></marker></defs>
+  <rect width="960" height="1020" rx="22" fill="#f5f7ef"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#193f37">
+    <text x="40" y="49" font-size="25" font-weight="700">모임을 기준으로, 참여 기록으로 연결</text>
+    <text x="40" y="78" font-size="16" fill="#607267">주요 필드 ERD · PK 기본키 / FK 외래키 / 1 → 0..N 일대다 관계</text>
+    <g stroke="#537767" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+      <path d="M400 270V300H245V350"/>
+      <path d="M560 270V300H715V350"/>
+      <path d="M245 575V690"/>
+      <path d="M715 575V690"/>
+    </g>
+    <g font-size="17" fill="#537767">
+      <text x="80" y="328">1 → 0..N 회원</text><text x="744" y="328">1 → 0..N 활동</text>
+      <text x="65" y="622">1 → 0..N 참여</text><text x="743" y="622">1 → 0..N 참여</text>
+      <text x="65" y="650" font-size="14">회원 + 모임 확인</text><text x="743" y="650" font-size="14">활동 + 모임 확인</text>
+    </g>
+    <rect x="290" y="110" width="380" height="160" rx="14" fill="white" stroke="#c8d7c2"/>
+    <text x="314" y="147" font-size="22" font-weight="700">groups · 모임</text>
+    <path d="M314 163H646" stroke="#dfe6dc"/>
+    <text x="314" y="193" font-size="18">PK  group_id</text>
+    <text x="314" y="221" font-size="17">code (UNIQUE), name</text>
+    <text x="314" y="248" font-size="17">admin_password_hash</text>
+    <rect x="40" y="350" width="410" height="225" rx="14" fill="white" stroke="#c8d7c2"/>
+    <text x="64" y="389" font-size="22" font-weight="700">members · 회원</text>
+    <path d="M64 406H426" stroke="#dfe6dc"/>
+    <text x="64" y="437" font-size="18">PK  member_id</text>
+    <text x="64" y="466" font-size="18">FK  group_id → groups</text>
+    <text x="64" y="495" font-size="17">name, department, generation, status</text>
+    <rect x="60" y="516" width="370" height="38" rx="7" fill="#eaf1e3"/>
+    <text x="75" y="541" font-size="16">UNIQUE (member_id, group_id)</text>
+    <rect x="510" y="350" width="410" height="225" rx="14" fill="white" stroke="#c8d7c2"/>
+    <text x="534" y="389" font-size="22" font-weight="700">activities · 활동</text>
+    <path d="M534 406H896" stroke="#dfe6dc"/>
+    <text x="534" y="437" font-size="18">PK  activity_id</text>
+    <text x="534" y="466" font-size="18">FK  group_id → groups</text>
+    <text x="534" y="492" font-size="16">title, activity_date, location,</text>
+    <text x="534" y="512" font-size="16">description, status</text>
+    <rect x="530" y="526" width="370" height="32" rx="7" fill="#eaf1e3"/>
+    <text x="545" y="548" font-size="16">UNIQUE (activity_id, group_id)</text>
+    <rect x="220" y="690" width="520" height="274" rx="14" fill="#19544a"/>
+    <g fill="white">
+      <text x="247" y="730" font-size="23" font-weight="700">participations · 신청과 출석 기록</text>
+      <path d="M247 747H713" stroke="#63897a"/>
+      <text x="247" y="778" font-size="18">PK  participation_id</text>
+      <text x="247" y="809" font-size="17">FK  (member_id, group_id) → members</text>
+      <text x="247" y="839" font-size="17">FK  (activity_id, group_id) → activities</text>
+      <text x="247" y="869" font-size="16">application_status, attendance_status</text>
+    </g>
+    <rect x="244" y="891" width="472" height="47" rx="8" fill="#dcecc9"/>
+    <text x="265" y="922" font-size="18" font-weight="700">UNIQUE (member_id, activity_id)</text>
+    <text x="480" y="995" text-anchor="middle" font-size="16" fill="#607267">같은 모임만 연결 · 중복 신청 방지 · 출석 때도 같은 참여 ID 유지</text>
+  </g>
+</svg>
