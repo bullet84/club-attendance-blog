@@ -27,7 +27,14 @@
       "date": "2026-11-15"
     },
     {
-      "source": "04-retrospective.md",
+      "source": "04-virtual-club-simulation.md",
+      "category": "평가 · 시뮬레이션",
+      "title": "실제 모임 대신 가상 모임 53명으로 확인한 것",
+      "summary": "실제 모임을 구하지 못해 가상 모임을 만들어 운영 서버에서 기능 흐름과 동시 접속을 확인하고, 요청 로그로 문제의 원인을 찾았습니다.",
+      "date": "2026-12-15"
+    },
+    {
+      "source": "05-retrospective.md",
       "category": "평가 · 회고",
       "title": "실제 모임에서 사용한 뒤에",
       "summary": "운영진의 평가와 개선 사항, 이번 프로젝트에서 배운 점을 정리할 예정입니다.",
